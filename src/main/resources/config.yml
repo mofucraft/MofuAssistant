@@ -25,6 +25,11 @@ peacefulMode:
   keepChangeWorld: false # Keeps peaceful mode when switching worlds.
 
 
+# Osusowaken (community item distribution) settings
+osusowaken:
+  enable: true # Enable/Disable osusowaken feature
+
+
 # Discord webhook settings for distribution notifications
 discord:
   webhookUrl: "" # Discord Webhook URL (空の場合は通知なし)

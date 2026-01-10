@@ -61,6 +61,12 @@ public class DistributionScheduler {
      * スケジューラーを開始
      */
     public void start() {
+        // osusowaken機能が無効な場合は開始しない
+        if (!plugin.getPluginConfig().getOsusowakenConfig().enable()) {
+            plugin.getLogger().log(Level.INFO, "Osusowaken機能が無効なため、配布サイクルスケジューラーは開始されませんでした。");
+            return;
+        }
+
         // 20 ticks = 1秒, 20 * 60 * 5 = 6000 ticks = 5分
         long intervalTicks = 20L * 60 * CHECK_INTERVAL_MINUTES;
 

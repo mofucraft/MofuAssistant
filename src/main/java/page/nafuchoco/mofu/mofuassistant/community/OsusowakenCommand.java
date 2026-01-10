@@ -62,6 +62,12 @@ public class OsusowakenCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command,
                             @NotNull String label, @NotNull String[] args) {
+        // osusowaken機能が無効な場合
+        if (!plugin.getPluginConfig().getOsusowakenConfig().enable()) {
+            sender.sendMessage(ChatColor.RED + "おすそわけん機能は現在無効になっています。");
+            return true;
+        }
+
         if (!manager.isLuckPermsAvailable()) {
             sender.sendMessage(ChatColor.RED + "LuckPermsが見つかりません。この機能は利用できません。");
             return true;

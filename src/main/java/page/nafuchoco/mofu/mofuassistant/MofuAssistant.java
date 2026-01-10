@@ -131,13 +131,18 @@ public final class MofuAssistant extends JavaPlugin implements Listener {
         distributionGUI = new DistributionGUI(this, communityManager, communityItemStorage, communityDistributionTable, communityPoolTable, distributionCycleTable);
         distributionScheduler = new DistributionScheduler(this, distributionCycleTable, communityPoolTable, communityManager);
 
-        // スケジューラーを開始
-        distributionScheduler.start();
+        // osusowaken機能が有効な場合のみスケジューラーを開始しコマンドを登録
+        if (getPluginConfig().getOsusowakenConfig().enable()) {
+            // スケジューラーを開始
+            distributionScheduler.start();
 
-        // コマンドの登録
-        OsusowakenCommand osusowakenCommand = new OsusowakenCommand(this, communityManager, communityItemStorage, distributionGUI, distributionScheduler, distributionCycleTable, communityPoolTable);
-        getCommand("osusowaken").setExecutor(osusowakenCommand);
-        getCommand("osusowaken").setTabCompleter(osusowakenCommand);
+            // コマンドの登録
+            OsusowakenCommand osusowakenCommand = new OsusowakenCommand(this, communityManager, communityItemStorage, distributionGUI, distributionScheduler, distributionCycleTable, communityPoolTable);
+            getCommand("osusowaken").setExecutor(osusowakenCommand);
+            getCommand("osusowaken").setTabCompleter(osusowakenCommand);
+        } else {
+            getLogger().log(Level.INFO, "Osusowaken feature is disabled in config.");
+        }
 
         // コミュニティコマンドの登録
         RegisteredServiceProvider<LuckPerms> provider = Bukkit.getServicesManager().getRegistration(LuckPerms.class);
@@ -160,6 +165,13 @@ public final class MofuAssistant extends JavaPlugin implements Listener {
      */
     private void ensureConfigDefaults() {
         boolean configChanged = false;
+
+        // Osusowaken設定のチェック
+        if (!getConfig().contains("osusowaken.enable")) {
+            getConfig().set("osusowaken.enable", true);
+            configChanged = true;
+            getLogger().log(Level.INFO, "Added missing config: osusowaken.enable");
+        }
 
         // Discord webhook設定のチェック
         if (!getConfig().contains("discord.webhookUrl")) {

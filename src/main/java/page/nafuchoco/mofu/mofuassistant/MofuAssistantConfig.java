@@ -28,6 +28,7 @@ public class MofuAssistantConfig {
     private static final MofuAssistant instance = MofuAssistant.getInstance();
     private InitConfig initConfig;
     private PeacefulModeConfig peacefulModeConfig;
+    private OsusowakenConfig osusowakenConfig;
     private List<MigrationConfig> migrationConfigs = new ArrayList<>();
 
     private boolean debug;
@@ -50,6 +51,9 @@ public class MofuAssistantConfig {
         val targetWorld = config.getStringList("peacefulMode.targetWorld");
         val keepChangeWorld = config.getBoolean("peacefulMode.keepChangeWorld");
         peacefulModeConfig = new PeacefulModeConfig(peacefulModeEnable, worldWhitelist, targetWorld, keepChangeWorld);
+
+        val osusowakenEnable = config.getBoolean("osusowaken.enable", true);
+        osusowakenConfig = new OsusowakenConfig(osusowakenEnable);
 
         List<MigrationConfig> migrationConfigs = new ArrayList<>();
         config.getMapList("dataMigrationSupport").forEach(s -> {
@@ -79,6 +83,10 @@ public class MofuAssistantConfig {
 
     public PeacefulModeConfig getPeacefulModeConfig() {
         return peacefulModeConfig;
+    }
+
+    public OsusowakenConfig getOsusowakenConfig() {
+        return osusowakenConfig;
     }
 
     public List<MigrationConfig> getMigrationConfigs() {
@@ -126,6 +134,9 @@ public class MofuAssistantConfig {
                                      boolean keepChangeWorld) {
     }
 
+    public record OsusowakenConfig(boolean enable) {
+    }
+
     public record MigrationConfig(DatabaseConnector.DatabaseType databaseType,
                                   String address, int port, String database, String username,
                                   String password, List<MigrationTableConfig> tableConfigs) {
@@ -139,6 +150,7 @@ public class MofuAssistantConfig {
         return "MofuAssistantConfig{" +
                 "initConfig=" + initConfig +
                 ", peacefulModeConfig=" + peacefulModeConfig +
+                ", osusowakenConfig=" + osusowakenConfig +
                 ", migrationConfigs=" + migrationConfigs +
                 ", debug=" + debug +
                 '}';
