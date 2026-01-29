@@ -85,7 +85,7 @@ public class PeacefulModeEventListener implements Listener {
                 if (PotionEffectType.POISON.equals(effectType)
                         || PotionEffectType.WITHER.equals(effectType)
                         || PotionEffectType.HUNGER.equals(effectType)
-                        || PotionEffectType.CONFUSION.equals(effectType)) {
+                        || PotionEffectType.NAUSEA.equals(effectType)) {
                     event.setCancelled(true);
                 }
             }

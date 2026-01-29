@@ -23,7 +23,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
+import io.papermc.paper.event.player.AsyncChatEvent;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -474,7 +475,7 @@ public class DistributionGUI implements Listener {
     }
 
     @EventHandler
-    public void onPlayerChat(AsyncPlayerChatEvent event) {
+    public void onPlayerChat(AsyncChatEvent event) {
         Player player = event.getPlayer();
 
         if (!playerAwaitingAmountInput.containsKey(player.getUniqueId())) {
@@ -484,7 +485,7 @@ public class DistributionGUI implements Listener {
         event.setCancelled(true);
         playerAwaitingAmountInput.remove(player.getUniqueId());
 
-        String message = event.getMessage().trim();
+        String message = PlainTextComponentSerializer.plainText().serialize(event.message()).trim();
 
         if (message.equalsIgnoreCase("cancel")) {
             player.sendMessage(ChatColor.YELLOW + "個数指定をキャンセルしました。");
